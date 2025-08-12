@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --gradient-pink: rgb(255, 100, 200);
+  --gradient-aqua: rgb(50, 200, 255);
+  --gradient-lavender: rgb(180, 120, 255);
+  --soft-bg: rgba(255, 255, 255, 0.9);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --border-color: rgba(255, 166, 234, 0.2);
+  --text-primary: #171717;
+  --text-secondary: #575758;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Force light mode - override dark mode preferences */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --soft-bg: rgba(255, 255, 255, 0.9);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --border-color: rgba(255, 166, 234, 0.2);
+    --text-primary: #171717;
+    --text-secondary: #575758;
+  }
+}
+
+body {
+  background: linear-gradient(135deg, 
+    var(--gradient-pink) 0%, 
+    var(--gradient-aqua) 50%, 
+    var(--gradient-lavender) 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+/* Gradient text utilities */
+.gradient-text {
+  background: linear-gradient(135deg, 
+    var(--gradient-pink) 0%, 
+    var(--gradient-aqua) 50%, 
+    var(--gradient-lavender) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* Glass morphism effects for light theme */
+.glass {
+  background: var(--soft-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(255, 166, 234, 0.1);
+  color: var(--text-primary);
+}
+
+/* Neon glow effects */
+.neon-glow {
+  box-shadow: 
+    0 0 20px rgba(255, 166, 234, 0.3),
+    0 0 40px rgba(69, 223, 248, 0.2),
+    0 0 60px rgba(187, 141, 235, 0.1);
+}
+
+.neon-border {
+  border: 1px solid;
+  border-image: linear-gradient(135deg, 
+    var(--gradient-pink), 
+    var(--gradient-aqua), 
+    var(--gradient-lavender)) 1;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+/* Custom scrollbar for the gradient theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, 
+    var(--gradient-pink), 
+    var(--gradient-aqua), 
+    var(--gradient-lavender));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, 
+    var(--gradient-lavender), 
+    var(--gradient-pink), 
+    var(--gradient-aqua));
+}
+
+
+/* Animation for gradient background */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gradient {
+  background: linear-gradient(-45deg, 
+    var(--gradient-pink), 
+    var(--gradient-aqua), 
+    var(--gradient-lavender), 
+    var(--gradient-pink));
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Light theme specific overrides */
+/* .text-gray-400 {
+  color: #1f2937 !important;
+}
+
+.text-gray-500 {
+  color: #1f2937 !important;
+}
+
+.text-gray-600 {
+  color: #111827 !important;
+} */
+
+/* Override any dark backgrounds */
+.bg-white {
+  background: var(--card-bg) !important;
+}
+
+.bg-\[#FAFCFA\] {
+  background: var(--soft-bg) !important;
+}
+
+/* Ensure "No data" messages are clearly visible */
+/* .text-center.text-sm.text-gray-400 {
+  color: #1f2937 !important;
+} */
+
+/* Specific text color overrides for light theme */
+[class*="text-[#575758]"] {
+  color: #1f2937 !important;
+}
+
+[class*="text-[#030507]"] {
+  color: #000000 !important;
+}
+
+/* Additional text visibility fixes */
+/* p, span, div {
+  color: #1f2937 !important;
+} */
+
+/* Ensure chart text is visible */
+.recharts-text {
+  fill: #1f2937 !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  fill: #1f2937 !important;
+}
+
+.recharts-legend-item-text {
+  fill: #1f2937 !important;
+}
+
+/* Ensure input placeholders are visible */
+::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Force all text to be dark */
+/* * {
+  color: #1f2937 !important;
+} */
+
+/* Exclude gradient text from the universal override */
+.gradient-text {
+  color: unset !important;
+}
+
+/* Ensure specific elements are dark */
+.text-xs, .text-sm, .text-base {
+  color: #1f2937 !important;
+}
+
+/* Ensure chat components use light theme */
+.copilotKitMessagesContainer {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.copilotKitMessages {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Input field styling for light theme */
+input, textarea {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* CopilotKit specific overrides for light theme */
+[data-copilotkit-root] {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.copilotKitChatMessage {
+  background: var(--soft-bg) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.copilotKitChatInput {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.copilotKitMessage.copilotKitUserMessage{
+  background-color: #f0f0f0 !important;
+  color: #1f2937 !important
+}
+
+.copilotKitInput {
+  background-color: #fffffff2 !important;
+}
